@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">AirportApp</string>
+    <string name="button_accept">Aceptar</string>
+    <string name="button_cancel">Cancelar</string>
+    <string name="app_title">Mi Aplicacion de vuelos</string>
+    <string name="name_input">Nombre</string>
+    <string name="mail_input">Correo</string>
+    <string name="password">Conseña</string>
+    <string name="confirm_password">Confirmar Contraseña</string>
+</resources>
