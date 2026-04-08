@@ -1,4 +1,4 @@
-package com.aojedacs.airportapp.components
+package com.aojedacs.airportapp.ui.components
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.material3.MaterialTheme
@@ -27,43 +26,43 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.aojedacs.airportapp.R
 
-
 @Composable
-fun CustomButton (text:Int, onClick: ()-> Unit){
+fun Button (text:Int, onClick:()-> Unit){
     Box(
         modifier = Modifier
-            .width(200.dp) // Ancho fijo
-            .height(50.dp) // Alto
-            .clip(RoundedCornerShape(12.dp)) //redondeo de esquinas
-            .background(Color(0xFF03A9F4)) // Color de fondo
-            .clickable{onClick} ,// funcion para hacer la caja clickeable
+            .width(200.dp) // Ancho del boton
+            .height(50.dp)
+            .clip(RoundedCornerShape(12.dp))
+            .background(Color(0xFF3AB295))
+            .clickable{onClick},
         contentAlignment = Alignment.Center
     ){
         Row(
             modifier = Modifier.align(Alignment.Center)
-        ) {
-            Image(
-                painter = painterResource(R.drawable.password),
-                modifier = Modifier.size(24.dp),
-                colorFilter = ColorFilter.tint(MaterialTheme.colorScheme.onPrimary),
-                contentDescription = "pass"
-            )
+        ){
             BasicText(
-                text = stringResource(text),
+                text= stringResource(text),
                 style = TextStyle(
                     color = Color.White,
                     fontSize = 24.sp,
                     fontWeight = FontWeight.Bold
                 )
             )
+            Image(
+                painter = painterResource(R.drawable.sign_up),
+                modifier = Modifier.size(24.dp),
+                colorFilter = ColorFilter.tint(MaterialTheme.colorScheme.onPrimary),
+                contentDescription = "button"
+            )
+
+
+
         }
-
     }
-
 }
 
-@Preview(showBackground = true)
+@Preview( showBackground = true)
 @Composable
-fun CustomButtonPreview(){
-    CustomButton(R.string.button_accept ,{})
+fun buttonPreview(){
+    Button(R.string.button_cancel, {})
 }

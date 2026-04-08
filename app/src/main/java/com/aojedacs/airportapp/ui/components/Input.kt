@@ -1,7 +1,8 @@
-package com.aojedacs.airportapp.components
+package com.aojedacs.airportapp.ui.components
 
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
+import com.aojedacs.airportapp.R
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -19,15 +20,15 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.aojedacs.airportapp.R
 
 @Composable
-fun CustomInput(
-    label: Int,
-    value: String,
+fun Input(
+    label:Int,
+    value:String,
     placeholder: String,
-    onValueChange:(String) -> Unit
+    onValueChange:(String)->Unit
 ){
+
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -70,15 +71,17 @@ fun CustomInput(
                     }
 
                 }
+
             }
+
         )
-
-
     }
+
 }
+
 
 @Preview(showBackground = true)
 @Composable
-fun CustomInputPreview(){
-    CustomInput(R.string.name_input, "", "Escribe el nombre...", onValueChange = {})
+fun InputPreview(){
+    Input(R.string.password, "","Ingresa una Contraseña", {})
 }

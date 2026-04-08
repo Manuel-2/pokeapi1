@@ -4,15 +4,15 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
-import com.aojedacs.airportapp.components.CustomButton
-import com.aojedacs.airportapp.components.CustomInput
+import com.aojedacs.airportapp.ui.components.Button
+import com.aojedacs.airportapp.ui.components.Input
 import com.aojedacs.airportapp.ui.theme.AirportAppTheme
 
 class MainActivity : ComponentActivity() {
@@ -34,10 +34,11 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun Greeting(name: String, modifier: Modifier = Modifier) {
+    Column() {
+        Button(R.string.button_cancel, {})
+        Input(R.string.password, "asd","Ingresa una Contraseña", {})
+    }
 
-
-    CustomButton(text = R.string.button_accept, {})
-//    CustomInput("Datos", "", "Escribe un texto aqui",{})
 }
 
 @Preview(showBackground = true)
